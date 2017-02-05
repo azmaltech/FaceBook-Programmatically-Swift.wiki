@@ -1,0 +1,51 @@
+
+import UIKit
+
+class CustomTabBarController: UITabBarController {
+  
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    
+    let myFeedController = FeedController(collectionViewLayout: UICollectionViewFlowLayout())
+    let navigationController = UINavigationController(rootViewController: myFeedController)
+    navigationController.title = "News Feed"
+navigationController.tabBarItem.image = UIImage(named: "publiclogo")
+    
+    let secondNavigationController = UINavigationController(rootViewController: FriendRequestsController())
+    secondNavigationController.title = "Requests"
+    secondNavigationController.tabBarItem.image = UIImage(named: "friendRequest")
+    
+    // for navigation title
+    let messengerVC = UIViewController()
+    messengerVC.navigationItem.title = "SOME TITLE"
+    let messengerNavigationController = UINavigationController(rootViewController: messengerVC)
+    messengerNavigationController.title = "Messenger"
+    messengerNavigationController.tabBarItem.image = UIImage(named: "publiclogo")
+    
+  let notificationNavigationController = UINavigationController(rootViewController: UIViewController())
+    notificationNavigationController.title = "Notification"
+    notificationNavigationController.tabBarItem.image = UIImage(named: "publiclogo")
+   /*
+     //tabBarItem without NavigationController
+   let moreNavigationController = UIViewController()
+    moreNavigationController.title = "More"
+    moreNavigationController.tabBarItem.image = UIImage(named: "publiclogo")
+    */
+    
+    let moreNavigationController = UINavigationController(rootViewController: UIViewController())
+    moreNavigationController.title = "More"
+    moreNavigationController.tabBarItem.image = UIImage(named: "publiclogo")
+    
+    viewControllers = [navigationController, secondNavigationController, messengerNavigationController, notificationNavigationController, moreNavigationController]
+    
+    tabBar.isTranslucent = false
+    
+    // Horizontal Line
+    let topBorder = CALayer()
+    topBorder.frame = CGRect(x: 0, y: 0, width: 1000, height: 0.5)
+    topBorder.backgroundColor = UIColor.rgb(red: 229, green: 231, blue: 235).cgColor
+    
+     tabBar.layer.addSublayer(topBorder)
+    tabBar.clipsToBounds = true
+  }
+}
